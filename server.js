@@ -7,7 +7,12 @@ const { z, success } = require('zod');
 const app = express();
 
 app.use(express.json());
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    method: ['POST', 'GET'],
+  })
+);
 
 async function connectDb() {
   try {
@@ -96,7 +101,7 @@ app.get('/contact_messages', async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Server is running in http://localhost:${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
