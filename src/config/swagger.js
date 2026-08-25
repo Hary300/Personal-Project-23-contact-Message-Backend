@@ -7,8 +7,8 @@ const swaggerSpec = {
     version: '1.0.0',
     description: 'REST API for sending message',
   },
-  path: { ...messageDocs },
-  server: [
+  paths: { ...messageDocs },
+  servers: [
     {
       url: 'https://personal-project-23-contact-message-backend-production.up.railway.app/api',
     },
@@ -19,7 +19,7 @@ const swaggerSpec = {
       description: 'Message endpoint',
     },
   ],
-  component: {
+  components: {
     schemas: {
       Message: {
         type: 'object',
@@ -46,4 +46,4 @@ const swaggerSpec = {
   },
 };
 
-module.export = swaggerSpec;
+module.exports = swaggerSpec;

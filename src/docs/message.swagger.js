@@ -32,7 +32,7 @@ const messageDocs = {
           },
         },
       },
-      response: {
+      responses: {
         201: {
           description: 'Message delivered successfully',
           content: {
@@ -64,4 +64,4 @@ const messageDocs = {
   },
 };
 
-module.export = messageDocs;
+module.exports = messageDocs;
