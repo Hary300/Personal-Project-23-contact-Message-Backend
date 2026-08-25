@@ -4,7 +4,6 @@ const { sendError, sendSuccess } = require('../helpers/response');
 async function addMessage(req, res) {
   try {
     const newMessage = await Message.create(req.body);
-
     return sendSuccess(
       res,
       201,

@@ -1,12 +1,10 @@
 const mongoose = require('mongoose');
 
 const MessageSchema = new mongoose.Schema({
-  firstName: String,
-  lastName: String,
+  name: String,
   email: String,
+  subject: String,
   message: String,
-  query: String,
-  consent: String,
 });
 
 module.exports = MessageSchema;

@@ -1,5 +1,5 @@
 const messageDocs = {
-  '/message': {
+  '/messages': {
     post: {
       tags: ['Message'],
       summary: 'Send Message',

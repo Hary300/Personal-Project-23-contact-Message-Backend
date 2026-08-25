@@ -10,6 +10,9 @@ const swaggerSpec = {
   paths: { ...messageDocs },
   servers: [
     {
+      url: 'http://localhost:3000/api',
+    },
+    {
       url: 'https://personal-project-23-contact-message-backend-production.up.railway.app/api',
     },
   ],

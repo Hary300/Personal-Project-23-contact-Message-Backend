@@ -8,12 +8,7 @@ const swaggerSpec = require('./src/config/swagger');
 
 const app = express();
 
-app.use(
-  cors({
-    origin: process.env.FRONTEND_URL,
-    method: ['POST', 'GET'],
-  })
-);
+app.use(cors());
 app.use(express.json());
 
 connectDb();
@@ -22,7 +17,7 @@ app.get('/', (req, res) => {
   res.send('Hello there, this is server');
 });
 
-app.post('/api', messageRoutes);
+app.use('/api', messageRoutes);
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 

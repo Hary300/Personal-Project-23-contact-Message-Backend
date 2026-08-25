@@ -10,7 +10,7 @@ function validate(schema) {
       return sendError(res, 400, 'Validation failed', error);
     }
 
-    res.body = result.data;
+    req.body = result.data;
     next();
   };
 }
