@@ -25,7 +25,7 @@ const messageDocs = {
                 },
                 message: {
                   type: 'string',
-                  example: 'We have a good work. Would you like to join?',
+                  example: 'We have a good project. Would you like to join?',
                 },
               },
             },
