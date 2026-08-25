@@ -1,107 +1,31 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
-const mongoose = require('mongoose');
-const { z, success } = require('zod');
+const connectDb = require('./src/config/database');
+const validate = require('./src/middlewares/validate');
+const messageSchema = require('./src/validators/message.validator');
+const messageRoutes = require('./src/routes/message.routes');
 
 const app = express();
 
-app.use(express.json());
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
     method: ['POST', 'GET'],
   })
 );
-
-async function connectDb() {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
-    console.log('MongoDB connected');
-  } catch (err) {
-    console.log('Connection error: ', err);
-  }
-}
+app.use(express.json());
 
 connectDb();
-
-const MessageSchema = new mongoose.Schema({
-  firstName: String,
-  lastName: String,
-  email: String,
-  message: String,
-  query: String,
-  consent: String,
-});
-
-const Message = mongoose.model('Message', MessageSchema);
-
-const messageSchema = z.object({
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  email: z.string().email(),
-  message: z.string().min(1),
-  query: z.string(),
-  consent: z.string(),
-});
-
-function validate(schema) {
-  return (req, res, next) => {
-    const result = schema.safeParse(req.body);
-
-    if (!result.success) {
-      return res.status(400).json({
-        success: false,
-        message: 'Validation failed',
-        error: result.error.issues,
-      });
-    }
-
-    res.body = result.data;
-    next();
-  };
-}
 
 app.get('/', (req, res) => {
   res.send('Hello there, this is server');
 });
 
-app.post('/contact_messages', validate(messageSchema), async (req, res) => {
-  try {
-    const newMessage = await Message.create(req.body);
-
-    res.status(201).json({
-      success: true,
-      message: 'New message added',
-      data: newMessage,
-    });
-  } catch (err) {
-    res.status(500).json({
-      success: false,
-      message: 'Internal server error',
-      error: err.message,
-    });
-  }
-});
-
-app.get('/contact_messages', async (req, res) => {
-  try {
-    const allMessages = await Message.find();
-    res.status(200).json({
-      success: true,
-      message: 'All messages',
-      data: allMessages,
-    });
-  } catch (err) {
-    res.status(500).json({
-      success: false,
-      message: 'Internal server error',
-      error: err.message,
-    });
-  }
-});
+app.post('/api', validate(messageSchema), messageRoutes);
 
 const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
