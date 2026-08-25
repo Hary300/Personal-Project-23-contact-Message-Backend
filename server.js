@@ -2,8 +2,6 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const connectDb = require('./src/config/database');
-const validate = require('./src/middlewares/validate');
-const messageSchema = require('./src/validators/message.validator');
 const messageRoutes = require('./src/routes/message.routes');
 
 const app = express();
@@ -22,7 +20,7 @@ app.get('/', (req, res) => {
   res.send('Hello there, this is server');
 });
 
-app.post('/api', validate(messageSchema), messageRoutes);
+app.post('/api', messageRoutes);
 
 const PORT = process.env.PORT || 3000;
 
