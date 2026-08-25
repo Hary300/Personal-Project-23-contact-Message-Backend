@@ -3,6 +3,8 @@ const cors = require('cors');
 require('dotenv').config();
 const connectDb = require('./src/config/database');
 const messageRoutes = require('./src/routes/message.routes');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./src/config/swagger');
 
 const app = express();
 
@@ -21,6 +23,8 @@ app.get('/', (req, res) => {
 });
 
 app.post('/api', messageRoutes);
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 const PORT = process.env.PORT || 3000;
 

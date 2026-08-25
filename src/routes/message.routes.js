@@ -5,6 +5,6 @@ const messageSchema = require('../validators/message.validator');
 
 const router = Router();
 
-router.post('/contact_messages', validate(messageSchema), addMessage);
+router.post('/messages', validate(messageSchema), addMessage);
 
 module.exports = router;
